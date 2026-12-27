@@ -25,7 +25,7 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 ## How it works
 
-**The problem.** RenderWare, the graphics engine of the game, remembers which picture (raster) is set in each texture stage. After Proper Shaders has drawn something directly with Direct3D, it writes -1 there, so that the next picture is always set again. Weapons on Straps reads the remembered picture before it draws a strap and sets it again afterwards. When the value is -1, the game uses it as an address, and crashes.
+**The problem.** RenderWare, the graphics engine of the game, remembers which picture (raster) is set in each texture stage. After [Proper Shaders](https://www.patreon.com/djjr) has drawn something directly with Direct3D, it writes -1 there, so that the next picture is always set again. [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) reads the remembered picture before it draws a strap and sets it again afterwards. When the value is -1, the game uses it as an address, and crashes.
 
 **The fix.** -1 means that the picture is not known, so there is nothing to set. In that case we return at the start of `_rwD3D9RWSetRasterStage`. For all other values, the function runs as before.
 
@@ -41,7 +41,7 @@ We read, call or change these addresses:
 
 ## Build and tests
 
-Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `PATH` and run this in a shell such as [Git Bash](https://git-scm.com/downloads):
 
     sh build.sh
 
