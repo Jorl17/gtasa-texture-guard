@@ -29,7 +29,7 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 **The fix.** -1 means that the picture is not known, so there is nothing to set. In that case we return at the start of `_rwD3D9RWSetRasterStage`. For all other values, the function runs as before.
 
-The log has a line when this happens for the first time.
+In the log, there is a line when this happens for the first time.
 
 ### Addresses in gta_sa.exe 1.0 US
 
